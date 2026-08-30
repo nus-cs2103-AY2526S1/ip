@@ -1,26 +1,54 @@
-# Duke project template
+# Nova
 
-This is a project template for a greenfield Java project. It's named after the Java mascot _Duke_. Given below are instructions on how to use it.
+A simple task management chatbot that helps you track to-dos, deadlines, and events via natural text commands.
 
-## Setting up in Intellij
+## Quick Start
 
-Prerequisites: JDK 17, update Intellij to the most recent version.
-
-1. Open Intellij (if you are not in the welcome screen, click `File` > `Close Project` to close the existing project first)
-1. Open the project into Intellij as follows:
-   1. Click `Open`.
-   1. Select the project directory, and click `OK`.
-   1. If there are any further prompts, accept the defaults.
-1. Configure the project to use **JDK 17** (not other versions) as explained in [here](https://www.jetbrains.com/help/idea/sdk.html#set-up-jdk).<br>
-   In the same dialog, set the **Project language level** field to the `SDK default` option.
-1. After that, locate the `src/main/java/Duke.java` file, right-click it, and choose `Run Duke.main()` (if the code editor is showing compile errors, try restarting the IDE). If the setup is correct, you should see something like the below as the output:
+1. Ensure you have Java **17** or above installed.
+   - Mac users: install the exact JDK version described [here](https://se-education.org/guides/tutorials/javaInstallationMac.html).
+2. Download the latest release from the [Releases page](https://github.com/jireh0108/ip/releases).
+3. Copy the file to the folder you want to use as Nova's home folder.
+4. Run the app with:
+   ```bash
+   java -jar nova.jar
    ```
-   Hello from
-    ____        _        
-   |  _ \ _   _| | _____ 
-   | | | | | | | |/ / _ \
-   | |_| | |_| |   <  __/
-   |____/ \__,_|_|\_\___|
-   ```
+   The app starts with some sample data already loaded.
 
-**Warning:** Keep the `src\main\java` folder as the root folder for Java files (i.e., don't rename those folders or move Java files to another folder outside of this folder path), as this is the default location some tools (e.g., Gradle) expect to find Java files.
+## Example Commands
+
+```
+todo borrow book
+deadline return book /by Dec 31 2025
+event project meeting /from Dec 30 2025 /to Dec 31 2025
+list
+mark 1
+schedule Dec 31 2025
+delete 1
+```
+
+## Interface
+
+<p align="center">
+  <img src="docs/Ui.png" alt="Nova chatbot interface" width="600">
+</p>
+
+## Command Summary
+
+| Command | Format | Description |
+|---|---|---|
+| Help | `help` | Lists available commands |
+| Add To Do | `todo <description>` | Adds a task with no date/time |
+| Add Deadline | `deadline <description> /by <date>` | Adds a task with a due date |
+| Add Event | `event <description> /from <date> /to <date>` | Adds a task spanning two dates |
+| List | `list` | Shows all tasks |
+| Schedule | `schedule <date>` | Shows tasks on a given date |
+| Mark | `mark <task number>` | Marks a task as done |
+| Unmark | `unmark <task number>` | Marks a task as not done |
+| Delete | `delete <task number>` | Removes a task |
+| Exit | `bye` | Closes the application |
+
+Data is saved automatically to `[JAR file location]/data/tasks.txt` after every change; no manual saving is required.
+
+## Full Documentation
+
+See the [User Guide](https://jireh0108.github.io/ip/) for complete details on installation, features, and commands.
