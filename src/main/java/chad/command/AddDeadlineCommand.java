@@ -28,12 +28,22 @@ public class AddDeadlineCommand extends AddCommand {
             throw new InvalidArgumentException("Error! Usage: " + FORMAT);
         }
 
-        try {
-            String res = tasks.add(new DeadlineTask(parts[0], parts[1]));
-            storage.write(tasks.toCsvString());
-            return res;
-        } catch (DateTimeParseException e) {
-            throw new InvalidArgumentException("Invalid Date! Usage: " + FORMAT);
+        // Ignore extra spaces around the name and date, as AddEventCommand does
+        String taskName = parts[0].strip();
+        String deadline = parts[1].strip();
+        if (taskName.isEmpty() || deadline.isEmpty()) {
+            throw new InvalidArgumentException("Error! Usage: " + FORMAT);
         }
+
+        DeadlineTask task;
+        try {
+            task = new DeadlineTask(taskName, deadline);
+        } catch (DateTimeParseException e) {
+            throw new InvalidArgumentException("Invalid date! Usage: " + FORMAT);
+        }
+
+        String res = tasks.add(task);
+        storage.write(tasks.toCsvString());
+        return res;
     }
 }
