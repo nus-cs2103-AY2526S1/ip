@@ -101,6 +101,18 @@ public class TaskListTest {
     }
 
     @Test
+    public void testGetMatchingIndices() {
+        TaskList tl = new TaskList();
+        tl.add(new TodoTask("read book"));
+        tl.add(new TodoTask("go home"));
+        tl.add(new TodoTask("borrow Book"));
+
+        assertEquals(List.of(1, 3), tl.getMatchingIndices("book")); // full-list numbers, not 1, 2
+        assertEquals(List.of(2), tl.getMatchingIndices("HOME"));
+        assertEquals(List.of(), tl.getMatchingIndices("missing"));
+    }
+
+    @Test
     void testToStringEmpty() {
         TaskList tl = new TaskList();
         assertEquals("List is empty!", tl.toString());

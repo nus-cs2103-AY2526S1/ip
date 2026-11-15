@@ -48,8 +48,9 @@ Example output:
 ```
 Here are the matching tasks in your list:
 1.[T][ ] borrow book
-2.[T][ ] return book
+3.[T][ ] return book
 ```
+Each task keeps its number from the full list, so you can use it straight away with `mark`, `unmark` or `delete`. <br/>
 If no tasks match, Chad replies `No tasks in your list match "KEYWORD".`
 
 ## Adding a todo task: `todo`

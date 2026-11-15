@@ -27,8 +27,17 @@ public class FindCommandTest {
 
     @Test
     public void execute_differentCase_matches() {
-        assertEquals("Here are the matching tasks in your list:\n1.[T][ ] borrow Book\n2.[T][ ] return book",
+        assertEquals("Here are the matching tasks in your list:\n1.[T][ ] borrow Book\n3.[T][ ] return book",
                 find("BOOK"));
+    }
+
+    @Test
+    public void execute_numbersMatchFullList_usableWithMark() {
+        // "return book" is task 3 in the full list, so find must show it as 3, not as its position in the results
+        assertEquals("Here are the matching tasks in your list:\n3.[T][ ] return book", find("return"));
+
+        tasks.markAsDone(3);
+        assertEquals("[T][X] return book", tasks.getTask(3).toString());
     }
 
     @Test

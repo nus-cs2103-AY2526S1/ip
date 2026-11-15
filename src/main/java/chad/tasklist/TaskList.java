@@ -36,7 +36,7 @@ public class TaskList {
      * @return the task.
      * @throws InvalidArgumentException if there is no task with that index.
      */
-    private Task getTask(int idx) throws InvalidArgumentException {
+    public Task getTask(int idx) throws InvalidArgumentException {
         if (idx <= 0 || idx > tasks.size()) {
             throw new InvalidArgumentException("Invalid task id!");
         }
@@ -83,9 +83,22 @@ public class TaskList {
      * @return List of tasks.
      */
     public List<Task> getMatches(String keyword) {
+        return getMatchingIndices(keyword).stream()
+                .map(this::getTask)
+                .toList();
+    }
+
+    /**
+     * Gets the 1-based indices of tasks whose description contains keyword, ignoring case.
+     * These are the same numbers shown by list, so they can be used with mark, unmark and delete.
+     * @param keyword String to match task descriptions.
+     * @return the indices, in list order.
+     */
+    public List<Integer> getMatchingIndices(String keyword) {
         String needle = keyword.toLowerCase(Locale.ROOT);
-        return tasks.stream()
-                .filter(t -> t.getDescription().toLowerCase(Locale.ROOT).contains(needle))
+        return IntStream.rangeClosed(1, tasks.size())
+                .filter(i -> tasks.get(i - 1).getDescription().toLowerCase(Locale.ROOT).contains(needle))
+                .boxed()
                 .toList();
     }
 
